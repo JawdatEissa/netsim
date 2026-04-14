@@ -1,0 +1,14 @@
+/build/
+/cmake-build-*/
+/out/
+CMakeCache.txt
+CMakeFiles/
+_deps/
+*.cmake
+!CMakeLists.txt
+compile_commands.json
+Testing/
+.vscode/
+.idea/
+*.user
+.DS_Store

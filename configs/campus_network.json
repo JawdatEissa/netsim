@@ -1,0 +1,24 @@
+{
+  "routers": [
+    {
+      "id": "core",
+      "interfaces": [
+        {"name": "eth0", "ip": "192.168.0.1", "mac": "00:00:00:00:aa:01", "index": 0}
+      ],
+      "routes": [
+        {"prefix": "192.168.10.0", "len": 24, "next_hop": "192.168.0.10", "if": "eth0"}
+      ],
+      "arp": [{"ip": "192.168.0.10", "mac": "00:00:00:00:aa:10"}]
+    }
+  ],
+  "switches": [
+    {"id": "SW1", "ports": 8}
+  ],
+  "links": [
+    {
+      "a": {"device": "core", "port": "eth0"},
+      "b": {"device": "SW1", "port": "1"},
+      "latency_ms": 0.002
+    }
+  ]
+}

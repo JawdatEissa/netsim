@@ -1,0 +1,31 @@
+{
+  "routers": [
+    {
+      "id": "leaf1",
+      "interfaces": [
+        {"name": "eth0", "ip": "10.1.0.1", "mac": "00:00:00:00:10:01", "index": 0}
+      ],
+      "routes": [
+        {"prefix": "10.2.0.0", "len": 16, "next_hop": "10.1.0.2", "if": "eth0"}
+      ],
+      "arp": [{"ip": "10.1.0.2", "mac": "00:00:00:00:10:02"}]
+    },
+    {
+      "id": "spine1",
+      "interfaces": [
+        {"name": "eth0", "ip": "10.1.0.2", "mac": "00:00:00:00:10:02", "index": 0}
+      ],
+      "routes": [
+        {"prefix": "0.0.0.0", "len": 0, "next_hop": "10.2.0.1", "if": "eth0"}
+      ],
+      "arp": [{"ip": "10.2.0.1", "mac": "00:00:00:00:20:01"}]
+    }
+  ],
+  "links": [
+    {
+      "a": {"device": "leaf1", "port": "eth0"},
+      "b": {"device": "spine1", "port": "eth0"},
+      "latency_ms": 0.01
+    }
+  ]
+}

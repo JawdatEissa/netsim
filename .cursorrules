@@ -1,0 +1,6 @@
+This is a systems programming project in C/C++.
+Target OS: Linux (WSL2) for build and CI.
+Use C++17. Prefer raw pointers with RAII where specified for educational clarity.
+All code must compile with -Wall -Wextra -Werror -pedantic.
+Use Google Test for C++ tests.
+No external runtime libraries except Google Test and nlohmann/json (fetched at configure time).

@@ -1,0 +1,16 @@
+foreach(name test_packet test_routing_table test_router test_switch test_topology test_simulation)
+  add_executable(${name} ${name}.cpp)
+  target_include_directories(${name} PRIVATE ${CMAKE_SOURCE_DIR}/include)
+  target_link_libraries(${name} PRIVATE netsim_core GTest::gtest_main)
+endforeach()
+
+target_compile_definitions(test_topology PRIVATE "NETSIM_TEST_CONFIG_DIR=\"${CMAKE_SOURCE_DIR}/configs\"")
+target_compile_definitions(test_simulation PRIVATE "NETSIM_TEST_CONFIG_DIR=\"${CMAKE_SOURCE_DIR}/configs\"")
+
+include(GoogleTest)
+gtest_discover_tests(test_packet)
+gtest_discover_tests(test_routing_table)
+gtest_discover_tests(test_router)
+gtest_discover_tests(test_switch)
+gtest_discover_tests(test_topology)
+gtest_discover_tests(test_simulation)
